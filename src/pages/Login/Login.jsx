@@ -6,6 +6,9 @@ import loginMobileImg from '../../assets/Images/login/anugraha mobile.png';
 import logoImg from '../../assets/Images/logo.png';
 import './Login.css';
 import { fetchCustomerWishlist } from '../../services/wishlistService';
+import api from '../../services/api';
+import { firebaseAuth, googleProvider } from '../../services/firebase';
+import { signInWithPopup } from 'firebase/auth';
 
 export default function Login() {
   const navigate = useNavigate();
@@ -40,7 +43,36 @@ export default function Login() {
   const [touched, setTouched] = useState({});
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isGoogleSubmitting, setIsGoogleSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
+
+  const completeLogin = (customer) => {
+    const customerMongoId = customer.id || customer._id;
+
+    localStorage.setItem('customerToken', customer.token);
+    localStorage.setItem('customerId', customer.customerId);
+    localStorage.setItem('customerMongoId', customerMongoId);
+    localStorage.setItem(
+      'customerUser',
+      JSON.stringify({
+        id: customerMongoId,
+        customerId: customer.customerId,
+        name: customer.name,
+        email: customer.email,
+        phone: customer.phone || '',
+      })
+    );
+
+    window.dispatchEvent(new Event('authChanged'));
+    window.dispatchEvent(new Event('wishlistUpdated'));
+
+    fetchCustomerWishlist().catch(() => {});
+
+    setSubmitSuccess(true);
+    setTimeout(() => {
+      navigate('/');
+    }, 1500);
+  };
 
   const validateField = (name, value) => {
     switch (name) {
@@ -120,38 +152,42 @@ export default function Login() {
         throw new Error(result.message || "Login failed");
       }
 
-      const customer = result.data;
-
-      localStorage.setItem("customerToken", customer.token);
-      localStorage.setItem("customerId", customer.customerId);
-      localStorage.setItem("customerMongoId", customer.id);
-      localStorage.setItem(
-        "customerUser",
-        JSON.stringify({
-          id: customer.id,
-          customerId: customer.customerId,
-          name: customer.name,
-          email: customer.email,
-          phone: customer.phone || "",
-        })
-      );
-
-      // Trigger global auth & wishlist updates
-      window.dispatchEvent(new Event("authChanged"));
-      window.dispatchEvent(new Event("wishlistUpdated"));
-
-      // Pre-fetch customer wishlist in background
-      fetchCustomerWishlist().catch(() => {});
-
-      setSubmitSuccess(true);
-
-      setTimeout(() => {
-        navigate("/");
-      }, 1500);
+      completeLogin(result.data);
     } catch (error) {
       alert(error.message || "Login failed. Please try again.");
     } finally {
       setIsSubmitting(false);
+    }
+  };
+
+  const handleGoogleLogin = async () => {
+    setIsGoogleSubmitting(true);
+    setSubmitSuccess(false);
+
+    try {
+      const { user } = await signInWithPopup(firebaseAuth, googleProvider);
+      const idToken = await user.getIdToken();
+      const response = await api.post('/customers/google-login', { idToken });
+      const customer = response.data?.data;
+
+      if (!customer?.token) {
+        throw new Error(response.data?.message || 'Google login failed.');
+      }
+
+      completeLogin(customer);
+    } catch (error) {
+      if (
+        error.code !== 'auth/popup-closed-by-user' &&
+        error.code !== 'auth/cancelled-popup-request'
+      ) {
+        alert(
+          error.response?.data?.message ||
+            error.message ||
+            'Google login failed. Please try again.'
+        );
+      }
+    } finally {
+      setIsGoogleSubmitting(false);
     }
   };
 
@@ -266,7 +302,7 @@ export default function Login() {
             <button
               type="submit"
               className="login-cta-btn"
-              disabled={isSubmitting}
+              disabled={isSubmitting || isGoogleSubmitting}
             >
               {isSubmitting ? (
                 'Logging In...'
@@ -275,6 +311,36 @@ export default function Login() {
                   Login <span className="cta-arrow">→</span>
                 </>
               )}
+            </button>
+            <button
+              type="button"
+              className="login-cta-btn login-google-btn"
+              onClick={handleGoogleLogin}
+              disabled={isSubmitting || isGoogleSubmitting}
+            >
+              <svg
+                className="login-google-icon"
+                viewBox="0 0 48 48"
+                aria-hidden="true"
+              >
+                <path
+                  fill="#EA4335"
+                  d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
+                />
+                <path
+                  fill="#4285F4"
+                  d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 38.08 47 31.84 47 24.55z"
+                />
+                <path
+                  fill="#FBBC05"
+                  d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z"
+                />
+                <path
+                  fill="#34A853"
+                  d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.9 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.97 6.19C6.51 42.62 14.62 48 24 48z"
+                />
+              </svg>
+              {isGoogleSubmitting ? 'Signing in with Google...' : 'Continue with Google'}
             </button>
           </form>
 

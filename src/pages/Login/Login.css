@@ -296,6 +296,28 @@
   cursor: not-allowed;
 }
 
+.login-google-btn {
+  margin-top: 0;
+  background-color: #FFFFFF;
+  color: #3C4043;
+  border: 1px solid #DADCE0;
+  box-shadow: none;
+  font-family: Arial, sans-serif;
+  font-weight: 500;
+}
+
+.login-google-btn:hover:not(:disabled) {
+  background-color: #F8F9FA;
+  color: #3C4043;
+  box-shadow: none;
+}
+
+.login-google-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+
 /* ── Sign Up Footer ── */
 .login-signup-footer {
   font-family: var(--font-sans, 'Inter', sans-serif);
