@@ -163,67 +163,112 @@ const SectionHeading = ({ title }) => (
   </div>
 );
 
-const CategoryCard = ({ name, img, bg, textDark, index }) => {
+
+const CategoryCard = ({ name, img, bg, textDark, index, category }) => {
+  const navigate = useNavigate();
+
   const uid = name.replace(/\s+/g, '-');
   const clipId = `arch-clip-${uid}`;
   const glowId = `arch-glow-${uid}`;
   const shadowId = `arch-shadow-${uid}`;
 
+  const handleCategoryClick = () => {
+    navigate(`/search?category=${encodeURIComponent(category)}`);
+  };
+
   return (
     <div
       className="category-card-wrapper"
-      style={{ animationDelay: `${index * 0.1}s` }}
+      style={{
+        animationDelay: `${index * 0.1}s`,
+        cursor: 'pointer'
+      }}
+      onClick={handleCategoryClick}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleCategoryClick();
+        }
+      }}
     >
-      {/* Card frame – aspect ratio controls height */}
       <div style={{ position: 'relative', width: '100%', paddingTop: '135%' }}>
         <svg
-          style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', overflow: 'visible' }}
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+            overflow: 'visible'
+          }}
           viewBox="0 0 100 135"
           preserveAspectRatio="none"
         >
           <defs>
-            {/* ── Mughal pointed arch clip ── */}
             <clipPath id={clipId}>
               <path d="M 50 1 C 63 14, 96 20, 96 44 L 96 126 Q 96 133 89 133 L 11 133 Q 4 133 4 126 L 4 44 C 4 20, 37 14, 50 1 Z" />
             </clipPath>
 
-            {/* ── Velvet Texture Filter ── */}
             <filter id={`velvet-${uid}`}>
-              <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" />
-              <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.3 0" />
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.04"
+                numOctaves="3"
+                result="noise"
+              />
+              <feColorMatrix
+                type="matrix"
+                values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.3 0"
+              />
             </filter>
 
-            {/* ── Vignette radial gradient (Center light, Dark edges) ── */}
             <radialGradient id={glowId} cx="50%" cy="45%" r="80%">
               <stop offset="0%" stopColor="#ffffff" stopOpacity={0.15} />
               <stop offset="35%" stopColor={bg} stopOpacity={0.0} />
               <stop offset="100%" stopColor="#000000" stopOpacity={0.65} />
             </radialGradient>
 
-            {/* ── Gold glow filter for border ── */}
             <filter id={shadowId} x="-15%" y="-15%" width="130%" height="130%">
               <feGaussianBlur in="SourceGraphic" stdDeviation="0.8" result="blur" />
               <feFlood floodColor="#e2b96f" floodOpacity="0.6" result="color" />
               <feComposite in="color" in2="blur" operator="in" result="glow" />
-              <feMerge><feMergeNode in="glow" /><feMergeNode in="SourceGraphic" /></feMerge>
+              <feMerge>
+                <feMergeNode in="glow" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
             </filter>
           </defs>
 
-          {/* ── Clipped fills ── */}
           <g clipPath={`url(#${clipId})`}>
-            {/* Jewel-tone arch area */}
             <rect x="0" y="0" width="100" height="100" fill={bg} />
-            {/* Velvet Noise Texture */}
-            <rect x="0" y="0" width="100" height="100" filter={`url(#velvet-${uid})`} />
-            {/* Vignette / Sheen layer */}
-            <rect x="0" y="0" width="100" height="100" fill={`url(#${glowId})`} />
-            {/* Cream-white label area */}
+            <rect
+              x="0"
+              y="0"
+              width="100"
+              height="100"
+              filter={`url(#velvet-${uid})`}
+            />
+            <rect
+              x="0"
+              y="0"
+              width="100"
+              height="100"
+              fill={`url(#${glowId})`}
+            />
             <rect x="0" y="100" width="100" height="33" fill="#faf8f4" />
-            {/* Thin gold separator line */}
-            <line x1="12" y1="100" x2="88" y2="100" stroke="#c9a84c" strokeWidth="0.35" opacity="0.7" />
+            <line
+              x1="12"
+              y1="100"
+              x2="88"
+              y2="100"
+              stroke="#c9a84c"
+              strokeWidth="0.35"
+              opacity="0.7"
+            />
           </g>
 
-          {/* ── Outer gold border (with glow filter) ── */}
           <path
             className="category-border"
             d="M 50 1 C 63 14, 96 20, 96 44 L 96 126 Q 96 133 89 133 L 11 133 Q 4 133 4 126 L 4 44 C 4 20, 37 14, 50 1 Z"
@@ -234,7 +279,6 @@ const CategoryCard = ({ name, img, bg, textDark, index }) => {
             filter={`url(#${shadowId})`}
           />
 
-          {/* ── Inner border (inset) ── */}
           <path
             d="M 50 5 C 62 17, 92 22, 92 45 L 92 124 Q 92 129 87 129 L 13 129 Q 8 129 8 124 L 8 45 C 8 22, 38 17, 50 5 Z"
             fill="none"
@@ -243,38 +287,62 @@ const CategoryCard = ({ name, img, bg, textDark, index }) => {
             opacity="0.55"
           />
 
-          {/* ── Apex ornament: diamond + flanking lines ── */}
-          <polygon points="50,0 52,3.5 50,7 48,3.5" fill="#c9a84c" opacity="0.9" />
-          <line x1="42" y1="3" x2="47" y2="3" stroke="#c9a84c" strokeWidth="0.3" opacity="0.6" />
-          <line x1="53" y1="3" x2="58" y2="3" stroke="#c9a84c" strokeWidth="0.3" opacity="0.6" />
+          <polygon
+            points="50,0 52,3.5 50,7 48,3.5"
+            fill="#c9a84c"
+            opacity="0.9"
+          />
+          <line
+            x1="42"
+            y1="3"
+            x2="47"
+            y2="3"
+            stroke="#c9a84c"
+            strokeWidth="0.3"
+            opacity="0.6"
+          />
+          <line
+            x1="53"
+            y1="3"
+            x2="58"
+            y2="3"
+            stroke="#c9a84c"
+            strokeWidth="0.3"
+            opacity="0.6"
+          />
 
-          {/* ── Decorative inner arch echo (top inside border) ── */}
           <path
             d="M 50 10 C 62 20, 88 25, 88 45"
-            fill="none" stroke="#c9a84c" strokeWidth="0.25" opacity="0.35"
+            fill="none"
+            stroke="#c9a84c"
+            strokeWidth="0.25"
+            opacity="0.35"
           />
           <path
             d="M 50 10 C 38 20, 12 25, 12 45"
-            fill="none" stroke="#c9a84c" strokeWidth="0.25" opacity="0.35"
+            fill="none"
+            stroke="#c9a84c"
+            strokeWidth="0.25"
+            opacity="0.35"
           />
 
-          {/* ── Bottom corner round accents ── */}
           <circle cx="4" cy="128" r="1.2" fill="#c9a84c" opacity="0.75" />
           <circle cx="96" cy="128" r="1.2" fill="#c9a84c" opacity="0.75" />
         </svg>
 
-        {/* ── Jewelry image ── */}
-        <div style={{
-          position: 'absolute',
-          top: '9%',
-          left: '10%',
-          width: '90%',
-          height: '70%',
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          zIndex: 2
-        }}>
+        <div
+          style={{
+            position: 'absolute',
+            top: '9%',
+            left: '10%',
+            width: '90%',
+            height: '70%',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            zIndex: 2
+          }}
+        >
           <img
             className="category-img-animate"
             src={img}
@@ -291,40 +359,49 @@ const CategoryCard = ({ name, img, bg, textDark, index }) => {
           />
         </div>
 
-        {/* ── Text label ── */}
-        <div style={{
-          position: 'absolute',
-          bottom: '0',
-          left: '0',
-          width: '100%',
-          height: '25%',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          alignItems: 'center',
-          zIndex: 3,
-          paddingBottom: '3%'
-        }}>
-          <h3 style={{
-            fontSize: '0.65rem',
-            fontWeight: '700',
-            marginBottom: '0.25rem',
-            fontFamily: 'var(--font-serif)',
-            letterSpacing: '1.5px',
-            color: '#1a1208',
-            textAlign: 'center'
-          }}>{name}</h3>
-          {SHOW_CATEGORY_SHOP_NOW && (
-            <p className="shop-now-text" style={{
-              fontSize: '0.52rem',
-              color: '#b8913a',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '0.1rem',
+        <div
+          style={{
+            position: 'absolute',
+            bottom: '0',
+            left: '0',
+            width: '100%',
+            height: '25%',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            alignItems: 'center',
+            zIndex: 3,
+            paddingBottom: '3%'
+          }}
+        >
+          <h3
+            style={{
+              fontSize: '0.65rem',
               fontWeight: '700',
-              letterSpacing: '0.8px'
-            }}>
+              marginBottom: '0.25rem',
+              fontFamily: 'var(--font-serif)',
+              letterSpacing: '1.5px',
+              color: '#1a1208',
+              textAlign: 'center'
+            }}
+          >
+            {name}
+          </h3>
+
+          {SHOW_CATEGORY_SHOP_NOW && (
+            <p
+              className="shop-now-text"
+              style={{
+                fontSize: '0.52rem',
+                color: '#b8913a',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '0.1rem',
+                fontWeight: '700',
+                letterSpacing: '0.8px'
+              }}
+            >
               SHOP NOW <ChevronRight size={8} strokeWidth={3} />
             </p>
           )}
@@ -333,6 +410,7 @@ const CategoryCard = ({ name, img, bg, textDark, index }) => {
     </div>
   );
 };
+
 
 const ShopByCategory = () => {
   const [isVisible, setIsVisible] = React.useState(false);
@@ -346,7 +424,7 @@ const ShopByCategory = () => {
           observer.disconnect();
         }
       },
-      { threshold: 0.15 } // Trigger when 15% of the section is visible
+      { threshold: 0.15 }
     );
 
     if (sectionRef.current) {
@@ -355,20 +433,65 @@ const ShopByCategory = () => {
 
     return () => observer.disconnect();
   }, []);
+
   const categories = [
-    { name: 'NECKLACES', img: necklaceImg, bg: '#01411C', textDark: false }, // Dark Green
-    { name: 'EARRINGS', img: earringImg, bg: '#000080', textDark: false }, // Blue
-    { name: 'BANGLES', img: bangleImg, bg: '#eec0c8', textDark: true }, // Pink
-    { name: 'RINGS', img: ringImg, bg: '#8B0000', textDark: false }, // Brown
-    { name: 'PENDANTS', img: necklaceAvif, bg: '#800080', textDark: false }, // 5th Blue/Purple
-    { name: 'BRIDAL SETS', img: bridalImg, bg: '#AA0000', textDark: false }, // Maroon
+    {
+      name: 'NECKLACES',
+      category: 'Necklaces',
+      img: necklaceImg,
+      bg: '#01411C',
+      textDark: false
+    },
+    {
+      name: 'EARRINGS',
+      category: 'Earrings',
+      img: earringImg,
+      bg: '#000080',
+      textDark: false
+    },
+    {
+      name: 'BANGLES',
+      category: 'Bangles',
+      img: bangleImg,
+      bg: '#eec0c8',
+      textDark: true
+    },
+    {
+      name: 'RINGS',
+      category: 'Rings',
+      img: ringImg,
+      bg: '#8B0000',
+      textDark: false
+    },
+    {
+      name: 'PENDANTS',
+      category: 'Pendant',
+      img: necklaceAvif,
+      bg: '#800080',
+      textDark: false
+    },
+    {
+      name: 'BRIDAL SETS',
+      category: 'Bridal Set',
+      img: bridalImg,
+      bg: '#AA0000',
+      textDark: false
+    },
+   
   ];
 
   return (
     <section className="container" ref={sectionRef}>
       <SectionHeading title="SHOP BY CATEGORY" />
+
       <div className={`category-grid ${isVisible ? 'animate-in' : ''}`}>
-        {categories.map((cat, i) => <CategoryCard key={i} index={i} {...cat} />)}
+        {categories.map((cat, i) => (
+          <CategoryCard
+            key={i}
+            index={i}
+            {...cat}
+          />
+        ))}
       </div>
     </section>
   );
@@ -409,9 +532,9 @@ const PromoBanners = () => (
             padding: 0,
             background: 'none',
             border: 'none',
-            cursor: 'pointer'
+            cursor: 'default'
           }}>
-            EXPLORE NOW <ChevronRight size={13} strokeWidth={2.5} />
+            EXPLORE NOW 
           </button>
         </div>
       </div>
@@ -445,9 +568,9 @@ const PromoBanners = () => (
             padding: 0,
             background: 'none',
             border: 'none',
-            cursor: 'pointer'
+            cursor: 'default'
           }}>
-            SHOP NOW <ChevronRight size={13} strokeWidth={2.5} />
+            SHOP NOW 
           </button>
         </div>
       </div>
@@ -484,9 +607,9 @@ const PromoBanners = () => (
             padding: 0,
             background: 'none',
             border: 'none',
-            cursor: 'pointer'
+            cursor: 'default'
           }}>
-            EXPLORE NOW <ChevronRight size={12} strokeWidth={2.5} />
+            EXPLORE NOW 
           </button>
         </div>
       </div>
@@ -518,9 +641,9 @@ const PromoBanners = () => (
             padding: 0,
             background: 'none',
             border: 'none',
-            cursor: 'pointer'
+            cursor: 'default'
           }}>
-            SHOP GIFT SETS <ChevronRight size={12} strokeWidth={2.5} />
+            SHOP GIFT SETS 
           </button>
         </div>
       </div>
@@ -553,9 +676,9 @@ const PromoBanners = () => (
             padding: 0,
             background: 'none',
             border: 'none',
-            cursor: 'pointer'
+            cursor: 'default'
           }}>
-            LEARN MORE <ChevronRight size={12} strokeWidth={2.5} />
+            LEARN MORE 
           </button>
         </div>
       </div>

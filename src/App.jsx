@@ -21,6 +21,8 @@ import PaymentSuccess from './pages/PaymentSuccess/PaymentSuccess';
 import PaymentFailed from './pages/PaymentFailed/PaymentFailed';
 import Orders from './pages/Admin/Orders';
 import OfflineOrders from './pages/Admin/OfflineOrders';
+import ShippingPolicy from './pages/ShippingPolicy/ShippingPolicy';
+import ReturnPolicy from './pages/ReturnPolicy/ReturnPolicy';
 import {
   Truck, ShieldCheck, RefreshCw, Search, User, Heart, ShoppingBag,
   ChevronRight, ChevronLeft, Star, Phone, Mail, CheckCircle, MapPin, Menu,
@@ -569,67 +571,101 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Shop */}
-        <div>
-          <h4 style={{ color: 'var(--primary-gold)', marginBottom: '1.2rem', letterSpacing: '1px', fontSize: '0.78rem', fontWeight: '700' }}>SHOP</h4>
-          <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.73rem' }}>
-            {['All Jewellery', 'Necklaces', 'Earrings', 'Rings', 'Bangles', 'Pendants', 'Bridal Sets'].map(item => (
-              <li key={item}><a href="#" style={{ color: '#9a8a78', textDecoration: 'none' }}>{item}</a></li>
-            ))}
-          </ul>
-        </div>
+        
+{/* Shop */}
+<div>
+  <h4 style={{ color: 'var(--primary-gold)', marginBottom: '1.2rem', letterSpacing: '1px', fontSize: '0.78rem', fontWeight: '700' }}>
+    SHOP
+  </h4>
+
+  <ul style={{
+    listStyle: 'none',
+    padding: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '0.55rem',
+    fontSize: '0.73rem'
+  }}>
+    {[
+      { name: 'All Jewellery', category: '' },
+      { name: 'Necklaces', category: 'Necklaces' },
+      { name: 'Earrings', category: 'Earrings' },
+      { name: 'Rings', category: 'Rings' },
+      { name: 'Bangles', category: 'Bangles' },
+      { name: 'Pendants', category: 'Pendant' },
+      { name: 'Bridal Sets', category: 'Bridal Set' }
+    ].map(item => (
+      <li key={item.name}>
+        <Link
+          to={
+            item.category
+              ? `/search?category=${encodeURIComponent(item.category)}`
+              : '/search'
+          }
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          style={{
+            color: '#9a8a78',
+            textDecoration: 'none'
+          }}
+        >
+          {item.name}
+        </Link>
+      </li>
+    ))}
+  </ul>
+</div>
+
 
         {/* Collections */}
-        <div>
-          <h4 style={{ color: 'var(--primary-gold)', marginBottom: '1.2rem', letterSpacing: '1px', fontSize: '0.78rem', fontWeight: '700' }}>COLLECTIONS</h4>
-          <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.73rem' }}>
-            {['New Arrivals', 'Best Sellers', 'Bridal Collection', 'Traditional Collection', 'Gift Collection', 'Festive Collection'].map(item => (
-              <li key={item}>
-                {item === 'New Arrivals' ? (
-                  <a
-                    href="/#new-arrivals"
-                    onClick={handleNewArrivalsClick}
-                    style={{ color: '#9a8a78', textDecoration: 'none', cursor: 'pointer' }}
-                  >
-                    {item}
-                  </a>
-                ) : (
-                  <a href="#" style={{ color: '#9a8a78', textDecoration: 'none' }}>{item}</a>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <div style={{ display: 'none' }}>
+  <h4 style={{ color: 'var(--primary-gold)', marginBottom: '1.2rem', letterSpacing: '1px', fontSize: '0.78rem', fontWeight: '700' }}>
+    COLLECTIONS
+  </h4>
 
-        {/* Customer Care */}
-        <div>
-          <h4 style={{ color: 'var(--primary-gold)', marginBottom: '1.2rem', letterSpacing: '1px', fontSize: '0.78rem', fontWeight: '700' }}>CUSTOMER CARE</h4>
-          <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.73rem' }}>
-            {['About Us', 'Contact Us', 'Shipping Policy', 'Return Policy', "FAQ's", 'Track Order'].map(item => (
-              <li key={item}>
-                {item === 'About Us' ? (
-                  <Link
-                    to="/about"
-                    onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                    style={{ color: '#9a8a78', textDecoration: 'none' }}
-                  >
-                    {item}
-                  </Link>
-                ) : item === 'Contact Us' ? (
-                  <Link
-                    to="/contact"
-                    onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                    style={{ color: '#9a8a78', textDecoration: 'none' }}
-                  >
-                    {item}
-                  </Link>
-                ) : (
-                  <a href="#" style={{ color: '#9a8a78', textDecoration: 'none' }}>{item}</a>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
+  <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.73rem' }}>
+    {['New Arrivals', 'Best Sellers', 'Bridal Collection', 'Traditional Collection', 'Gift Collection', 'Festive Collection'].map(item => (
+      <li key={item}>
+        {item === 'New Arrivals' ? (
+          <a
+            href="/#new-arrivals"
+            onClick={handleNewArrivalsClick}
+            style={{ color: '#9a8a78', textDecoration: 'none', cursor: 'pointer' }}
+          >
+            {item}
+          </a>
+        ) : (
+          <a href="#" style={{ color: '#9a8a78', textDecoration: 'none' }}>{item}</a>
+        )}
+      </li>
+    ))}
+  </ul>
+</div>
+
+        
+{/* Customer Care */}
+<div>
+  <h4 style={{ color: 'var(--primary-gold)', marginBottom: '1.2rem', letterSpacing: '1px', fontSize: '0.78rem', fontWeight: '700' }}>
+    CUSTOMER CARE
+  </h4>
+
+  <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.73rem' }}>
+    {['About Us', 'Contact Us', 'Shipping Policy', 'Return Policy'].map(item => (
+      <li key={item}>
+        {item === 'About Us' ? (
+          <Link to="/about" style={{ color: '#9a8a78', textDecoration: 'none' }}>{item}</Link>
+        ) : item === 'Contact Us' ? (
+          <Link to="/contact" style={{ color: '#9a8a78', textDecoration: 'none' }}>{item}</Link>
+        ) : item === 'Shipping Policy' ? (
+          <Link to="/shipping-policy" style={{ color: '#9a8a78', textDecoration: 'none' }}>{item}</Link>
+        ) : item === 'Return Policy' ? (
+          <Link to="/return-policy" style={{ color: '#9a8a78', textDecoration: 'none' }}>{item}</Link>
+        ) : (
+          <a href="#" style={{ color: '#9a8a78', textDecoration: 'none' }}>{item}</a>
+        )}
+      </li>
+    ))}
+  </ul>
+</div>
 
         {/* Contact */}
         <div>
@@ -696,6 +732,8 @@ export default function App() {
         <Route path="payment-success" element={<PaymentSuccess />} />
         <Route path="payment-failed" element={<PaymentFailed />} />
         <Route path="product/:slug/:id" element={<ProductDetails />} />
+        <Route path="shipping-policy" element={<ShippingPolicy />} />
+<Route path="return-policy" element={<ReturnPolicy />} />
       </Route>
 
       <Route path="/admin" element={<AdminLayout />}>

@@ -1,13 +1,20 @@
 
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { Heart } from "lucide-react";
 import api from "../../services/api";
-import { toggleWishlistItem, getCustomerMongoId, fetchCustomerWishlist } from "../../services/wishlistService";
+import {
+  toggleWishlistItem,
+  getCustomerMongoId,
+  fetchCustomerWishlist,
+} from "../../services/wishlistService";
 import "./Search.css";
 
 const Search = () => {
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const category = searchParams.get("category");
 
   const [searchTerm, setSearchTerm] = useState("");
   const [products, setProducts] = useState([]);
@@ -22,6 +29,49 @@ const Search = () => {
     }
   });
 
+  // Fetch all products or selected category products
+  useEffect(() => {
+    let active = true;
+
+    const fetchProducts = async () => {
+      try {
+        setLoading(true);
+        setSearched(true);
+        setSearchTerm("");
+
+        const params = {
+          page: 1,
+          limit: 100,
+          sort: "newest",
+        };
+
+        if (category) {
+          params.category = category;
+        }
+
+        const response = await api.get("/customers/products", {
+          params,
+        });
+
+        if (active && response.data.success) {
+          setProducts(response.data.data || []);
+        }
+      } catch (error) {
+        console.error("Products fetch failed:", error);
+        if (active) setProducts([]);
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+
+    fetchProducts();
+
+    return () => {
+      active = false;
+    };
+  }, [category]);
+
+  // Search products by name
   const handleSearch = async (e) => {
     e.preventDefault();
 
@@ -30,16 +80,19 @@ const Search = () => {
       return;
     }
 
-    try {
-      setLoading(true);
-      setSearched(true);
+    setSearchParams({});
+    setLoading(true);
+    setSearched(true);
 
+    try {
       const response = await api.get("/customers/products/search", {
         params: { q: searchTerm.trim() },
       });
 
       if (response.data.success) {
-        setProducts(response.data.data);
+        setProducts(response.data.data || []);
+      } else {
+        setProducts([]);
       }
     } catch (error) {
       console.error("Search failed:", error);
@@ -61,6 +114,7 @@ const Search = () => {
       : [...wishlist, product];
 
     setWishlist(updatedWishlist);
+
     localStorage.setItem(
       "customerWishlist",
       JSON.stringify(updatedWishlist)
@@ -68,8 +122,8 @@ const Search = () => {
 
     window.dispatchEvent(new Event("wishlistUpdated"));
 
-    // Persist to backend if logged in
     const customerId = getCustomerMongoId();
+
     if (customerId) {
       try {
         await toggleWishlistItem(product);
@@ -80,12 +134,36 @@ const Search = () => {
     }
   };
 
+  const getProductImage = (product) => {
+    const image = product.images?.[0];
+
+    if (!image) return "";
+
+    if (image.startsWith("http")) return image;
+
+    const baseUrl = import.meta.env.VITE_API_URL
+      ? import.meta.env.VITE_API_URL.replace("/api/v1", "")
+      : "http://localhost:5000";
+
+    return `${baseUrl}${image}`;
+  };
+
   return (
     <section className="search-page">
       <div className="search-page-heading">
-        <span className="search-eyebrow">FIND YOUR PERFECT JEWELLERY</span>
-        <h1>Search Products</h1>
-        <p>Discover timeless jewellery for every special moment.</p>
+        <span className="search-eyebrow">
+          FIND YOUR PERFECT JEWELLERY
+        </span>
+
+        <h1>
+          {category || "All Jewellery"}
+        </h1>
+
+        <p>
+          {category
+            ? `Explore our ${category} collection.`
+            : "Discover our complete jewellery collection."}
+        </p>
 
         <form className="search-form" onSubmit={handleSearch}>
           <input
@@ -102,7 +180,9 @@ const Search = () => {
       </div>
 
       {loading && (
-        <p className="search-message">Finding your jewellery...</p>
+        <p className="search-message">
+          Finding your jewellery...
+        </p>
       )}
 
       {!loading && searched && products.length === 0 && (
@@ -114,7 +194,12 @@ const Search = () => {
       {!loading && products.length > 0 && (
         <div className="search-results">
           <div className="search-results-heading">
-            <h2>Search Results</h2>
+            <h2>
+              {category
+                ? `${category} Collection`
+                : "All Jewellery Collection"}
+            </h2>
+
             <span>{products.length} Products Found</span>
           </div>
 
@@ -135,11 +220,7 @@ const Search = () => {
                 >
                   <div className="search-product-image">
                     <img
-                      src={
-                        product.images?.[0]?.startsWith("http")
-                          ? product.images[0]
-                          : `${import.meta.env.VITE_API_URL ? import.meta.env.VITE_API_URL.replace("/api/v1", "") : "http://localhost:5000"}${product.images?.[0] || ""}`
-                      }
+                      src={getProductImage(product)}
                       alt={product.name}
                     />
 
