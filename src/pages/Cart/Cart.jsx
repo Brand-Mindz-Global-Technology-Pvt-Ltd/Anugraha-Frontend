@@ -117,6 +117,11 @@ const Cart = () => {
     return `${base}${img.startsWith("/") ? "" : "/"}${img}`;
   };
 
+  const isSameCartItem = (item, target) =>
+    item._id === target._id &&
+    (item.size || "") === (target.size || "") &&
+    (item.color || "") === (target.color || "");
+
   useEffect(() => {
     const loadCart = async () => {
       // 1. Initial load from localStorage
@@ -130,6 +135,8 @@ const Cart = () => {
             price: Number(item.product.price ?? item.price ?? 0),
             image: item.product.image || item.image || "",
             quantity: Number(item.quantity || 1),
+            size: item.size,
+            color: item.color,
           };
         }
         return {
@@ -169,6 +176,8 @@ const Cart = () => {
                 ),
                 quantity: item.quantity,
                 slug: item.product?.slug || "",
+                size: item.size,
+                color: item.color,
               }));
 
               setCartItems(formatted);
@@ -182,6 +191,8 @@ const Cart = () => {
                     customerId: customerMongoId,
                     productId: itm._id,
                     quantity: itm.quantity,
+                    ...(itm.size ? { size: itm.size } : {}),
+                    ...(itm.color ? { color: itm.color } : {}),
                   });
                 } catch (e) {
                   console.warn("Failed to push local cart item to backend:", e);
@@ -206,11 +217,11 @@ const Cart = () => {
     window.dispatchEvent(new Event("cartUpdated"));
   };
 
-  const updateQuantity = async (productId, quantity) => {
+  const updateQuantity = async (item, quantity) => {
     if (quantity < 1) return;
 
-    const updatedCart = cartItems.map((item) =>
-      item._id === productId ? { ...item, quantity } : item
+    const updatedCart = cartItems.map((cartItem) =>
+      isSameCartItem(cartItem, item) ? { ...cartItem, quantity } : cartItem
     );
 
     saveCart(updatedCart);
@@ -224,8 +235,10 @@ const Cart = () => {
       try {
         await api.put("/customers/cart/update-cart", {
           customerId: customerMongoId,
-          productId,
+          productId: item._id,
           quantity,
+          ...(item.size ? { size: item.size } : {}),
+          ...(item.color ? { color: item.color } : {}),
         });
       } catch (err) {
         console.warn("Backend update-cart error:", err);
@@ -233,8 +246,8 @@ const Cart = () => {
     }
   };
 
-  const removeItem = async (productId) => {
-    const updatedCart = cartItems.filter((item) => item._id !== productId);
+  const removeItem = async (targetItem) => {
+    const updatedCart = cartItems.filter((item) => !isSameCartItem(item, targetItem));
     saveCart(updatedCart);
 
     // Sync with backend if logged in
@@ -247,7 +260,9 @@ const Cart = () => {
         await api.delete("/customers/cart/remove-cart", {
           data: {
             customerId: customerMongoId,
-            productId,
+            productId: targetItem._id,
+            ...(targetItem.size ? { size: targetItem.size } : {}),
+            ...(targetItem.color ? { color: targetItem.color } : {}),
           },
         });
       } catch (err) {
@@ -340,7 +355,10 @@ const Cart = () => {
               {/* Items List */}
               <div className="cart-items-list">
                 {cartItems.map((item) => (
-                  <div className="cart-item-row" key={item._id}>
+                  <div
+                    className="cart-item-row"
+                    key={`${item._id}-${item.size || ""}-${item.color || ""}`}
+                  >
                     {/* Product Image */}
                     <div
                       className="cart-item-img-box"
@@ -375,6 +393,13 @@ const Cart = () => {
                       <p className="cart-item-unit-price">
                         ₹{Number(item.price).toLocaleString("en-IN")}
                       </p>
+                      {(item.size || item.color) && (
+                        <p className="cart-item-unit-price">
+                          {[item.size && `Size: ${item.size}`, item.color && `Colour: ${item.color}`]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        </p>
+                      )}
 
                       <div className="cart-item-actions-row">
                         {/* Compact Quantity Selector */}
@@ -383,7 +408,7 @@ const Cart = () => {
                             type="button"
                             className="cart-qty-btn"
                             onClick={() =>
-                              updateQuantity(item._id, item.quantity - 1)
+                              updateQuantity(item, item.quantity - 1)
                             }
                             disabled={item.quantity <= 1}
                             aria-label="Decrease quantity"
@@ -398,9 +423,7 @@ const Cart = () => {
                           <button
                             type="button"
                             className="cart-qty-btn"
-                            onClick={() =>
-                              updateQuantity(item._id, item.quantity + 1)
-                            }
+                            onClick={() => updateQuantity(item, item.quantity + 1)}
                             aria-label="Increase quantity"
                           >
                             <Plus size={12} strokeWidth={2.2} />
@@ -411,7 +434,7 @@ const Cart = () => {
                         <button
                           type="button"
                           className="cart-item-remove-btn"
-                          onClick={() => removeItem(item._id)}
+                          onClick={() => removeItem(item)}
                           aria-label={`Remove ${item.name} from cart`}
                         >
                           <Trash2 size={13} className="cart-remove-icon" />

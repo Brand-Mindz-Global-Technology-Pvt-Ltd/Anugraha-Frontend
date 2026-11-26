@@ -385,6 +385,86 @@
   line-height: 1.6;
 }
 
+.pd-gold-polishing-details {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-left: 2px solid #c5a059;
+  border-radius: 0 8px 8px 0;
+  background: #fffaf0;
+}
+
+.pd-gold-polishing-details h2 {
+  margin: 0 0 6px;
+  color: #2a1c14;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pd-gold-polishing-details p {
+  margin: 0;
+  color: #55443a;
+  font-size: 13.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+/* Product Variants */
+.pd-variants {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.pd-variant-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pd-variant-label {
+  margin-bottom: 7px;
+  color: #3a2c24;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pd-variant-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pd-variant-option {
+  min-width: 42px;
+  padding: 8px 13px;
+  border: 1px solid #dfd7cb;
+  border-radius: 7px;
+  background: #fff;
+  color: #2a1c14;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pd-variant-option:hover:not(:disabled) {
+  border-color: #8b642f;
+  background: #fdf4e4;
+}
+
+.pd-variant-option.is-selected {
+  border-color: #8b642f;
+  background: #2a1c14;
+  color: #fff;
+  box-shadow: 0 0 0 2px rgba(197, 160, 89, 0.2);
+}
+
+.pd-variant-option:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
 /* Quantity + Wishlist Row */
 .pd-qty-wishlist-row {
   display: flex;

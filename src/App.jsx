@@ -32,6 +32,8 @@ import Contact from './pages/Contact/Contact';
 import About from './pages/About/About';
 import logoImg from './assets/Images/logo.png';
 
+const SHOW_SHOP_AND_COLLECTIONS_NAV = false;
+
 // Import images for dropdowns
 import necklaceImg from './assets/Images/home/Category/necklace.png';
 import earringImg from './assets/Images/home/Category/earings.png';
@@ -169,6 +171,7 @@ const Header = () => {
   }, []);
 
   const toggleSubmenu = (menu) => {
+    if (!SHOW_SHOP_AND_COLLECTIONS_NAV) return;
     setOpenSubmenu((prev) => (prev === menu ? null : menu));
   };
 
@@ -199,6 +202,8 @@ const Header = () => {
             <Link to="/" className={location.pathname === '/' ? 'active' : ''}>HOME</Link>
           </div>
 
+          {SHOW_SHOP_AND_COLLECTIONS_NAV && (
+            <>
           {/* SHOP Dropdown */}
           <div className="nav-item nav-item-animate">
             <a href="#">SHOP ▾</a>
@@ -244,6 +249,8 @@ const Header = () => {
               </div>
             </div>
           </div>
+            </>
+          )}
 
           <div className="nav-item-animate"><a href="#">NEW ARRIVALS</a></div>
           <div className="nav-item-animate">
@@ -371,6 +378,8 @@ const Header = () => {
             HOME
           </Link>
 
+          {SHOW_SHOP_AND_COLLECTIONS_NAV && (
+            <>
           {/* Collapsible SHOP Submenu */}
           <div className="mobile-nav-group">
             <button
@@ -430,6 +439,8 @@ const Header = () => {
               </div>
             )}
           </div>
+            </>
+          )}
 
           <Link
             to="/"

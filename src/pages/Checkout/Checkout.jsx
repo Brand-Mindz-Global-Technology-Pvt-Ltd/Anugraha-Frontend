@@ -177,6 +177,8 @@ const Checkout = () => {
         qty: Number(item.quantity || 1),
         image: getImageUrl(item.image),
         slug: item.slug || "",
+        ...(item.color ? { color: item.color } : {}),
+        ...(item.size ? { size: item.size } : {}),
       }));
 
       // 2. Handle payment method
@@ -420,7 +422,10 @@ const Checkout = () => {
             <h2>Order Summary</h2>
 
             {cartItems.map((item) => (
-              <div className="checkout-product" key={item._id}>
+              <div
+                className="checkout-product"
+                key={`${item._id}-${item.size || ""}-${item.color || ""}`}
+              >
                 <img
                   src={getImageUrl(item.image)}
                   alt={item.name}
@@ -433,6 +438,13 @@ const Checkout = () => {
                 <div className="checkout-item-info">
                   <h3>{item.name}</h3>
                   <p>Quantity: {item.quantity}</p>
+                  {(item.size || item.color) && (
+                    <p>
+                      {[item.size && `Size: ${item.size}`, item.color && `Colour: ${item.color}`]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </p>
+                  )}
                   <strong>
                     ₹{(Number(item.price) * item.quantity).toLocaleString("en-IN")}
                   </strong>

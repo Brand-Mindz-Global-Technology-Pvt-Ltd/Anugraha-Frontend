@@ -33,6 +33,8 @@ import './Home.css';
 import NewsletterBanner, { Newsletter } from '../../components/NewsletterBanner/NewsletterBanner';
 export { Newsletter };
 
+const SHOW_CATEGORY_SHOP_NOW = false;
+
 const slides = [
   {
     img: heroBannerImg,
@@ -312,18 +314,20 @@ const CategoryCard = ({ name, img, bg, textDark, index }) => {
             color: '#1a1208',
             textAlign: 'center'
           }}>{name}</h3>
-          <p className="shop-now-text" style={{
-            fontSize: '0.52rem',
-            color: '#b8913a',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '0.1rem',
-            fontWeight: '700',
-            letterSpacing: '0.8px'
-          }}>
-            SHOP NOW <ChevronRight size={8} strokeWidth={3} />
-          </p>
+          {SHOW_CATEGORY_SHOP_NOW && (
+            <p className="shop-now-text" style={{
+              fontSize: '0.52rem',
+              color: '#b8913a',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '0.1rem',
+              fontWeight: '700',
+              letterSpacing: '0.8px'
+            }}>
+              SHOP NOW <ChevronRight size={8} strokeWidth={3} />
+            </p>
+          )}
         </div>
       </div>
     </div>

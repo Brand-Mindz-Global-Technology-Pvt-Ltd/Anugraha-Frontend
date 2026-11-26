@@ -17,6 +17,21 @@ import { toggleWishlistItem, getCustomerMongoId, fetchCustomerWishlist } from ".
 import botanicalImg from "../../assets/Images/contact/contact-botanical-transparent.png";
 import "./ProductDetails.css";
 
+const getVariantOptions = (options) =>
+  Array.isArray(options)
+    ? options
+        .map((option) => {
+          if (typeof option === "string" || typeof option === "number") {
+            return String(option).trim();
+          }
+          if (option && typeof option === "object") {
+            return String(option.value || option.name || option.label || "").trim();
+          }
+          return "";
+        })
+        .filter(Boolean)
+    : [];
+
 const ProductDetails = () => {
   const { slug, id } = useParams();
   const navigate = useNavigate();
@@ -28,6 +43,8 @@ const ProductDetails = () => {
   const [buying, setBuying] = useState(false);
   const [quantity, setQuantity] = useState(1);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [selectedSize, setSelectedSize] = useState("");
+  const [selectedColor, setSelectedColor] = useState("");
 
   const [wishlist, setWishlist] = useState(() => {
     try {
@@ -54,7 +71,13 @@ const ProductDetails = () => {
         const response = await api.get(`/customers/products/${slug}/${id}`);
 
         if (response.data && response.data.success) {
-          setProduct(response.data.data);
+          const nextProduct = response.data.data;
+          const availableSizes = getVariantOptions(nextProduct.sizes);
+          const availableColors = getVariantOptions(nextProduct.colors);
+          setProduct(nextProduct);
+          setSelectedSize(availableSizes.length === 1 ? availableSizes[0] : "");
+          setSelectedColor(availableColors.length === 1 ? availableColors[0] : "");
+          setQuantity(1);
           setActiveImageIndex(0);
         } else {
           setError("Product not found.");
@@ -123,12 +146,19 @@ const ProductDetails = () => {
 
   const syncCartStorage = (qtyToAdd) => {
     const savedCart = JSON.parse(localStorage.getItem("guestCart") || "[]");
-    const existingItem = savedCart.find((item) => item._id === product._id);
+    const existingItem = savedCart.find(
+      (item) =>
+        item._id === product._id &&
+        (item.size || "") === selectedSize &&
+        (item.color || "") === selectedColor
+    );
 
     let updatedCart;
     if (existingItem) {
       updatedCart = savedCart.map((item) =>
-        item._id === product._id
+        item._id === product._id &&
+        (item.size || "") === selectedSize &&
+        (item.color || "") === selectedColor
           ? { ...item, quantity: item.quantity + qtyToAdd }
           : item
       );
@@ -142,6 +172,8 @@ const ProductDetails = () => {
           price: product.price,
           image: getImageUrl(product.images?.[0]),
           quantity: qtyToAdd,
+          ...(selectedSize ? { size: selectedSize } : {}),
+          ...(selectedColor ? { color: selectedColor } : {}),
         },
       ];
     }
@@ -154,7 +186,12 @@ const ProductDetails = () => {
   const handleAddToCart = async () => {
     if (!product) return;
 
-    if (product.stock <= 0) {
+    if ((sizes.length && !selectedSize) || (colors.length && !selectedColor)) {
+      alert("Please select the available product options before adding to cart.");
+      return;
+    }
+
+    if (stock <= 0) {
       alert("Sorry, this product is currently out of stock.");
       return;
     }
@@ -163,12 +200,17 @@ const ProductDetails = () => {
       setAdding(true);
 
       const savedCart = JSON.parse(localStorage.getItem("guestCart") || "[]");
-      const existingItem = savedCart.find((item) => item._id === product._id);
-      const currentQty = existingItem ? existingItem.quantity : 0;
+      const existingItem = savedCart.find(
+        (item) =>
+          item._id === product._id &&
+          (item.size || "") === selectedSize &&
+          (item.color || "") === selectedColor
+      );
+      const currentQty = Number(existingItem?.quantity || 0);
 
-      if (currentQty + quantity > product.stock) {
+      if (currentQty + quantity > stock) {
         alert(
-          `Only ${product.stock} items available in stock. You already have ${currentQty} in your cart.`
+          `Only ${stock} items available in stock. You already have ${currentQty} in your cart.`
         );
         return;
       }
@@ -183,6 +225,8 @@ const ProductDetails = () => {
             customerId: customerMongoId,
             productId: product._id,
             quantity: quantity,
+            ...(selectedSize ? { size: selectedSize } : {}),
+            ...(selectedColor ? { color: selectedColor } : {}),
           });
         } catch (backendErr) {
           console.warn("Backend add-cart fallback to local:", backendErr);
@@ -202,8 +246,28 @@ const ProductDetails = () => {
   const handleBuyNow = async () => {
     if (!product) return;
 
-    if (product.stock <= 0) {
+    if ((sizes.length && !selectedSize) || (colors.length && !selectedColor)) {
+      alert("Please select the available product options before continuing.");
+      return;
+    }
+
+    if (stock <= 0) {
       alert("Sorry, this product is currently out of stock.");
+      return;
+    }
+
+    const savedCart = JSON.parse(localStorage.getItem("guestCart") || "[]");
+    const existingItem = savedCart.find(
+      (item) =>
+        item._id === product._id &&
+        (item.size || "") === selectedSize &&
+        (item.color || "") === selectedColor
+    );
+    const currentQty = Number(existingItem?.quantity || 0);
+    if (currentQty + quantity > stock) {
+      alert(
+        `Only ${stock} items available in stock. You already have ${currentQty} in your cart.`
+      );
       return;
     }
 
@@ -220,6 +284,8 @@ const ProductDetails = () => {
             customerId: customerMongoId,
             productId: product._id,
             quantity: quantity,
+            ...(selectedSize ? { size: selectedSize } : {}),
+            ...(selectedColor ? { color: selectedColor } : {}),
           });
         } catch (backendErr) {
           console.warn("Backend add-cart fallback to local:", backendErr);
@@ -258,7 +324,14 @@ const ProductDetails = () => {
     );
   }
 
-  const isOutOfStock = product.stock <= 0;
+  const stock = Number(product.stock) || 0;
+  const sizes = getVariantOptions(product.sizes);
+  const colors = getVariantOptions(product.colors);
+  const goldPolishingDetails =
+    typeof product.goldPolishingDetails === "string"
+      ? product.goldPolishingDetails.trim()
+      : "";
+  const isOutOfStock = stock <= 0;
   const images = product.images && product.images.length > 0 ? product.images : [];
   const currentImage = images[activeImageIndex] || "";
   const currentImageUrl = getImageUrl(currentImage);
@@ -423,9 +496,23 @@ const ProductDetails = () => {
               <span className={`pd-stock-text ${isOutOfStock ? "out" : "in"}`}>
                 {isOutOfStock
                   ? "Out of Stock"
-                  : `In Stock (${product.stock} available)`}
+                  : `In Stock (${stock} available)`}
               </span>
             </div>
+
+            <p className="pd-tagline">
+              {product.description?.trim() || "Description is not available for this product."}
+            </p>
+
+            {goldPolishingDetails && (
+              <section
+                className="pd-gold-polishing-details"
+                aria-labelledby="pd-gold-polishing-heading"
+              >
+                <h2 id="pd-gold-polishing-heading">Gold Polishing Details</h2>
+                <p>{goldPolishingDetails}</p>
+              </section>
+            )}
 
             {/* Elegant Divider with Lotus Motif */}
             <div className="pd-divider-wrap" aria-hidden="true">
@@ -474,10 +561,49 @@ const ProductDetails = () => {
               <span className="pd-divider-line"></span>
             </div>
 
-            {/* Product Tagline */}
-            <p className="pd-tagline">
-              A timeless piece of elegance, crafted to perfection.
-            </p>
+            {(sizes.length > 0 || colors.length > 0) && (
+              <div className="pd-variants">
+                {sizes.length > 0 && (
+                  <fieldset className="pd-variant-group">
+                    <legend className="pd-variant-label">Size</legend>
+                    <div className="pd-variant-options">
+                      {sizes.map((size) => (
+                        <button
+                          key={size}
+                          type="button"
+                          className={`pd-variant-option ${selectedSize === size ? "is-selected" : ""}`}
+                          aria-pressed={selectedSize === size}
+                          onClick={() => setSelectedSize(size)}
+                          disabled={isOutOfStock || adding || buying}
+                        >
+                          {size}
+                        </button>
+                      ))}
+                    </div>
+                  </fieldset>
+                )}
+
+                {colors.length > 0 && (
+                  <fieldset className="pd-variant-group">
+                    <legend className="pd-variant-label">Colour</legend>
+                    <div className="pd-variant-options">
+                      {colors.map((color) => (
+                        <button
+                          key={color}
+                          type="button"
+                          className={`pd-variant-option ${selectedColor === color ? "is-selected" : ""}`}
+                          aria-pressed={selectedColor === color}
+                          onClick={() => setSelectedColor(color)}
+                          disabled={isOutOfStock || adding || buying}
+                        >
+                          {color}
+                        </button>
+                      ))}
+                    </div>
+                  </fieldset>
+                )}
+              </div>
+            )}
 
             {/* Quantity & Wishlist Control in One Row */}
             <div className="pd-qty-wishlist-row">
@@ -496,10 +622,10 @@ const ProductDetails = () => {
                   <button
                     type="button"
                     onClick={() =>
-                      setQuantity((q) => Math.min(product.stock, q + 1))
+                      setQuantity((q) => Math.min(stock, q + 1))
                     }
                     disabled={
-                      quantity >= product.stock ||
+                      quantity >= stock ||
                       adding ||
                       buying ||
                       isOutOfStock
