@@ -576,9 +576,9 @@ export default function About() {
 
             {/* 2. Center button */}
             <div className="cta-action">
-              <Link to="/search" className="cta-btn-explore"></Link>
-              EXPLORE COLLECTIONS &nbsp;&rarr;
-
+              <Link to="/search" className="cta-btn-explore">
+                EXPLORE COLLECTIONS &nbsp;&rarr;
+              </Link>
             </div>
 
             {/* 3. Right slogan */}
