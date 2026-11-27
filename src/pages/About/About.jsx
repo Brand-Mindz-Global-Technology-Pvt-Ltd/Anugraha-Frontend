@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import NewsletterBanner from '../../components/NewsletterBanner/NewsletterBanner';
 
 
@@ -176,9 +177,9 @@ export default function About() {
             <p className="about-heritage-desc">
               Anugraha Gold is a premium jewellery brand rooted in India&apos;s rich heritage, bringing you exquisitely crafted, hallmarked jewellery that blends timeless tradition with contemporary elegance. From everyday essentials to bridal heirlooms, our collections are designed to be part of your most precious moments.
             </p>
-            <a href="/search" className="about-heritage-cta">
+            <Link to="/search" className="about-heritage-cta">
               EXPLORE OUR COLLECTIONS <span className="cta-arrow" aria-hidden="true">→</span>
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -575,9 +576,9 @@ export default function About() {
 
             {/* 2. Center button */}
             <div className="cta-action">
-              <a href="/search" className="cta-btn-explore">
-                EXPLORE COLLECTIONS &nbsp;&rarr;
-              </a>
+              <Link to="/search" className="cta-btn-explore"></Link>
+              EXPLORE COLLECTIONS &nbsp;&rarr;
+
             </div>
 
             {/* 3. Right slogan */}

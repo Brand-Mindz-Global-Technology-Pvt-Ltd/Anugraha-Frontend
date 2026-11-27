@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Mail, MapPin, MessageCircle, Phone, ArrowUpRight, ChevronDown } from 'lucide-react';
 import helpImage from '../../assets/Images/contact/we_are_here_to_help.png';
 import contactHeroImage from '../../assets/Images/contact/image.png';
@@ -131,7 +132,7 @@ function Contact() {
             <p className="contact-hero-eyebrow">WE&rsquo;D LOVE TO HEAR FROM YOU</p>
             <h1><span className="contact-hero-title-line">Get in Touch</span> <span className="contact-hero-gold">with Anugraha Gold</span></h1>
             <p className="contact-hero-description">Have a question, a special request, or need help with your order? Our team is here to assist you with warmth and care.</p>
-            <a href="/search" className="contact-hero-button">EXPLORE COLLECTIONS <ArrowUpRight size={14} /></a>
+            <Link to="/search" className="contact-hero-button">EXPLORE COLLECTIONS <ArrowUpRight size={14} /></Link>
           </div>
         </div>
         <div className="contact-hero-right">
