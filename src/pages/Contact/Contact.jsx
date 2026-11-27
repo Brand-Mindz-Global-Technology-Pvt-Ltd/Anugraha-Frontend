@@ -129,9 +129,9 @@ function Contact() {
         <div className="contact-hero-left">
           <div className="contact-hero-content">
             <p className="contact-hero-eyebrow">WE&rsquo;D LOVE TO HEAR FROM YOU</p>
-            <h1><span className="contact-hero-title-line">Get in Touch</span> <span className="contact-hero-gold">with Anugraha Fashions</span></h1>
+            <h1><span className="contact-hero-title-line">Get in Touch</span> <span className="contact-hero-gold">with Anugraha Gold</span></h1>
             <p className="contact-hero-description">Have a question, a special request, or need help with your order? Our team is here to assist you with warmth and care.</p>
-            <a href="/collections" className="contact-hero-button">EXPLORE COLLECTIONS <ArrowUpRight size={14} /></a>
+            <a href="/search" className="contact-hero-button">EXPLORE COLLECTIONS <ArrowUpRight size={14} /></a>
           </div>
         </div>
         <div className="contact-hero-right">
@@ -242,20 +242,20 @@ function Contact() {
               <div className="contact-address-icon-wrap" aria-hidden="true">
                 <MapPin size={18} />
               </div>
-              <p><strong>Anugraha Fashions</strong><br />123, Anna Salai<br />Chennai, Tamil Nadu - 600001, India</p>
+              <p><strong>Anugraha Gold</strong><br />123, Anna Salai<br />Chennai, Tamil Nadu - 600001, India</p>
             </div>
             <a className="contact-directions" href="https://maps.google.com/?q=123+Anna+Salai+Chennai" target="_blank" rel="noreferrer">GET DIRECTIONS <ArrowUpRight size={14} /></a>
           </div>
         </div>
         <div className="contact-map-wrap">
           <iframe
-            title="Map showing Anugraha Fashions in Chennai"
+            title="Map showing Anugraha Gold in Chennai"
             src="https://www.google.com/maps?q=Anna+Salai,+Chennai,+Tamil+Nadu&output=embed"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             allowFullScreen
           />
-          <div className="contact-map-label"><MapPin size={15} /> ANUGRAHA FASHIONS</div>
+          <div className="contact-map-label"><MapPin size={15} /> ANUGRAHA GOLD</div>
         </div>
       </section>
 

@@ -292,7 +292,7 @@ const Cart = () => {
         <div className="cart-heading-section">
           <div className="cart-brand-badge">
             <span className="cart-badge-icon">✦</span>
-            <span>ANUGRAHA FASHIONS</span>
+            <span>ANUGRAHA GOLD</span>
           </div>
 
           <h1 className="cart-main-title">

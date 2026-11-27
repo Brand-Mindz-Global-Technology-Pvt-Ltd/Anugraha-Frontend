@@ -171,7 +171,7 @@ export default function Register() {
         <div className="register-brand-logo-wrap">
           <img
             src={logoImg}
-            alt="Anugraha Fashions"
+            alt="Anugraha Gold"
             className="register-brand-logo-img"
           />
         </div>

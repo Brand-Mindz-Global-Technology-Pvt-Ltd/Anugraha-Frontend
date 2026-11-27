@@ -1,4 +1,4 @@
-
+﻿
 import React from 'react';
 import { Routes, Route, Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import AdminLayout from './pages/Admin/AdminLayout';
@@ -254,7 +254,7 @@ const Header = () => {
             </>
           )}
 
-          <div className="nav-item-animate"><a href="#">NEW ARRIVALS</a></div>
+          
           <div className="nav-item-animate">
             <Link to="/about" className={location.pathname === '/about' ? 'active' : ''}>ABOUT US</Link>
           </div>
@@ -693,7 +693,7 @@ const Footer = () => {
 
       {/* Bottom bar */}
       <div className="footer-bottom">
-        <p style={{ margin: 0 }}>© 2024 Anugraha Fashions. All Rights Reserved.</p>
+        <p style={{ margin: 0 }}>© 2024 Anugraha Gold. All Rights Reserved.</p>
         <div className="footer-bottom-links">
           <a href="#">Privacy Policy</a>
           <span>|</span>

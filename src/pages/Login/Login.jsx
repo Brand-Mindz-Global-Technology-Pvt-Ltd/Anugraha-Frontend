@@ -201,7 +201,7 @@ export default function Login() {
           <div className="login-brand-logo-wrap">
             <img
               src={logoImg}
-              alt="Anugraha Fashions"
+              alt="Anugraha Gold"
               className="login-brand-logo-img"
             />
           </div>

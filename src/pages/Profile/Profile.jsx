@@ -362,7 +362,7 @@ export default function Profile() {
                   navigate('/');
                 }}
               >
-                <img src={logoImg} alt="Anugraha Fashions" className="pf-sidebar-logo" />
+                <img src={logoImg} alt="Anugraha Gold" className="pf-sidebar-logo" />
               </Link>
             </div>
 
@@ -430,8 +430,8 @@ export default function Profile() {
 
           {/* Mobile Top Branding Bar (only visible on mobile screens) */}
           <header className="pf-mobile-top-bar">
-            <Link to="/" className="pf-mobile-logo-link" title="Anugraha Fashions Home" onClick={() => navigate('/')}>
-              <img src={logoImg} alt="Anugraha Fashions" className="pf-mobile-logo" />
+            <Link to="/" className="pf-mobile-logo-link" title="Anugraha Gold Home" onClick={() => navigate('/')}>
+              <img src={logoImg} alt="Anugraha Gold" className="pf-mobile-logo" />
             </Link>
           </header>
 

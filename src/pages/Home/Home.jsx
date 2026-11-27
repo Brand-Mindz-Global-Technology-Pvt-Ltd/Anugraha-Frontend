@@ -63,6 +63,7 @@ const slides = [
 ];
 
 const Hero = () => {
+  const navigate = useNavigate();
   const [currentSlide, setCurrentSlide] = React.useState(0);
 
   React.useEffect(() => {
@@ -103,7 +104,7 @@ const Hero = () => {
           <p className="home-hero-desc">
             {slides[currentSlide].desc}
           </p>
-          <button className="home-hero-btn">
+          <button className="home-hero-btn" onClick={() => navigate('/search')}>
             EXPLORE COLLECTION <ChevronRight size={16} />
           </button>
         </div>
@@ -1037,7 +1038,7 @@ const TrustBanner = () => {
           </div>
 
           <div className="trust-banner-center-text">
-            <h2>WHY CHOOSE<br />ANUGRAHA FASHIONS?</h2>
+            <h2>WHY CHOOSE<br />ANUGRAHA GOLD?</h2>
             <p>Timeless designs, trusted quality<br />and a legacy of purity.</p>
             <div className="trust-ornament">❦ ❦ ❦</div>
           </div>

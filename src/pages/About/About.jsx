@@ -132,7 +132,7 @@ export default function About() {
             </span>
           </h1>
           <p className="about-hero-desc">
-            At Anugraha Fashions, we believe jewellery is more than an adornment &mdash; it&apos;s a celebration of you, your story and the moments that matter.
+            At Anugraha Gold, we believe jewellery is more than an adornment &mdash; it&apos;s a celebration of you, your story and the moments that matter.
           </p>
           <a href="#about-story" className="about-hero-cta">
             OUR STORY <span className="cta-arrow" aria-hidden="true">→</span>
@@ -162,7 +162,7 @@ export default function About() {
           <div className="about-heritage-image-wrapper">
             <img
               src={whoWeAreImg}
-              alt="Anugraha Fashions traditional handcrafted jewellery - Beauty Rooted in Tradition"
+              alt="Anugraha Gold traditional handcrafted jewellery - Beauty Rooted in Tradition"
               className="about-heritage-landscape-img"
             />
           </div>
@@ -174,9 +174,9 @@ export default function About() {
               A Heritage of Beauty,<br />A Promise for Tomorrow
             </h2>
             <p className="about-heritage-desc">
-              Anugraha Fashions is a premium jewellery brand rooted in India&apos;s rich heritage, bringing you exquisitely crafted, hallmarked jewellery that blends timeless tradition with contemporary elegance. From everyday essentials to bridal heirlooms, our collections are designed to be part of your most precious moments.
+              Anugraha Gold is a premium jewellery brand rooted in India&apos;s rich heritage, bringing you exquisitely crafted, hallmarked jewellery that blends timeless tradition with contemporary elegance. From everyday essentials to bridal heirlooms, our collections are designed to be part of your most precious moments.
             </p>
-            <a href="#collections" className="about-heritage-cta">
+            <a href="/search" className="about-heritage-cta">
               EXPLORE OUR COLLECTIONS <span className="cta-arrow" aria-hidden="true">→</span>
             </a>
           </div>
@@ -196,7 +196,7 @@ export default function About() {
               <span className="story-ornament-line"></span>
             </div>
             <p className="about-story-narrative">
-              What began as a small dream to make beautiful, high-quality jewellery accessible to every woman has grown into Anugraha Fashions &ndash; a trusted brand loved by thousands. Inspired by our cultural roots and driven by a passion for craftsmanship, we continue to create jewellery that celebrates life&apos;s every chapter.
+              What began as a small dream to make beautiful, high-quality jewellery accessible to every woman has grown into Anugraha Gold &ndash; a trusted brand loved by thousands. Inspired by our cultural roots and driven by a passion for craftsmanship, we continue to create jewellery that celebrates life&apos;s every chapter.
             </p>
           </div>
         </div>
@@ -293,7 +293,7 @@ export default function About() {
                   <div className="founder-image-wrap">
                     <img
                       src={founderImg}
-                      alt="Priya S. — Founder, Anugraha Fashions"
+                      alt="Priya S. — Founder, Anugraha Gold"
                     />
                   </div>
                 </div>
@@ -308,7 +308,7 @@ export default function About() {
                     <span className="ornament-line"></span>
                   </div>
                   <p className="founder-lead">
-                    Anugraha Fashions was founded by <strong>Priya S.</strong>, a passionate entrepreneur
+                    Anugraha Gold was founded by <strong>Priya S.</strong>, a passionate entrepreneur
                     with a deep love for Indian artistry and a vision to make traditional jewellery
                     meaningful for the modern woman. Her journey is rooted in the belief that
                     every woman deserves to feel special &mdash; every day.
@@ -323,7 +323,7 @@ export default function About() {
                       </p>
                       <div className="quote-author">
                         <span className="author-name">&ndash; Priya S.</span>
-                        <span className="author-title">FOUNDER, ANUGRAHA FASHIONS</span>
+                        <span className="author-title">FOUNDER, ANUGRAHA GOLD</span>
                       </div>
                     </div>
                   </div>
@@ -342,7 +342,7 @@ export default function About() {
                   <div className="founder-image-wrap">
                     <img
                       src={coFounderImg}
-                      alt="Bhavana — Co-Founder, Anugraha Fashions"
+                      alt="Bhavana — Co-Founder, Anugraha Gold"
                     />
                   </div>
                 </div>
@@ -372,7 +372,7 @@ export default function About() {
                       </p>
                       <div className="quote-author">
                         <span className="author-name">&ndash; Bhavana</span>
-                        <span className="author-title">CO-FOUNDER, ANUGRAHA FASHIONS</span>
+                        <span className="author-title">CO-FOUNDER, ANUGRAHA GOLD</span>
                       </div>
                     </div>
                   </div>
@@ -575,7 +575,7 @@ export default function About() {
 
             {/* 2. Center button */}
             <div className="cta-action">
-              <a href="/collections" className="cta-btn-explore">
+              <a href="/search" className="cta-btn-explore">
                 EXPLORE COLLECTIONS &nbsp;&rarr;
               </a>
             </div>

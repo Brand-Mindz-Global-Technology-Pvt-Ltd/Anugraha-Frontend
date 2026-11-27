@@ -10,7 +10,7 @@ const ShippingPolicy = () => {
       <p><strong>Last Updated:</strong> 26 November 2026</p>
 
       <p>
-        Welcome to Anugraha Fashions. We aim to deliver your jewellery orders
+        Welcome to Anugraha Gold. We aim to deliver your jewellery orders
         safely and efficiently. This policy explains how orders are processed
         and delivered.
       </p>
@@ -38,7 +38,7 @@ const ShippingPolicy = () => {
         <h3>3. Shipping Address</h3>
         <p>
           Customers are responsible for providing a complete and accurate
-          shipping address and contact number. Anugraha Fashions cannot be
+          shipping address and contact number. Anugraha Gold cannot be
           responsible for delays caused by incorrect or incomplete address
           details.
         </p>
@@ -65,7 +65,7 @@ const ShippingPolicy = () => {
       <div style={sectionStyle}>
         <h3>6. Contact Us</h3>
         <p>For shipping-related questions, contact us:</p>
-        <p><strong>Anugraha Fashions</strong></p>
+        <p><strong>Anugraha Gold</strong></p>
         <p>Email: support@anugrahafashions.com</p>
         <p>Phone / WhatsApp: +91 98765 43210</p>
         <p>Address: 123, Anna Salai, Chennai, Tamil Nadu - 600002, India</p>

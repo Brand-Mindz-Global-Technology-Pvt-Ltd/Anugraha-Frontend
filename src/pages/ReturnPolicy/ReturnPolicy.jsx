@@ -10,7 +10,7 @@ const ReturnPolicy = () => {
       <p><strong>Last Updated:</strong> 26 November 2026</p>
 
       <p>
-        At Anugraha Fashions, customer satisfaction is important to us.
+        At Anugraha Gold, customer satisfaction is important to us.
         Please read this policy carefully before placing an order.
       </p>
 
@@ -64,7 +64,7 @@ const ReturnPolicy = () => {
       <div style={sectionStyle}>
         <h3>6. Contact Us</h3>
         <p>For return or refund assistance, contact us:</p>
-        <p><strong>Anugraha Fashions</strong></p>
+        <p><strong>Anugraha Gold</strong></p>
         <p>Email: support@anugrahafashions.com</p>
         <p>Phone / WhatsApp: +91 98765 43210</p>
         <p>Address: 123, Anna Salai, Chennai, Tamil Nadu - 600002, India</p>
