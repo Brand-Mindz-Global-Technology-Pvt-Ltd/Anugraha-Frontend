@@ -477,7 +477,7 @@ const ShopByCategory = () => {
       bg: '#AA0000',
       textDark: false
     },
-   
+
   ];
 
   return (
@@ -498,7 +498,7 @@ const ShopByCategory = () => {
 };
 
 const PromoBanners = () => (
-  <section className="container promo-section">
+  <section className="container promo-section" style={{ display: 'none' }}>
 
     {/* ── Top Row: 2 banners ── */}
     <div className="promo-top-row">
@@ -534,7 +534,7 @@ const PromoBanners = () => (
             border: 'none',
             cursor: 'default'
           }}>
-            EXPLORE NOW 
+            EXPLORE NOW
           </button>
         </div>
       </div>
@@ -570,7 +570,7 @@ const PromoBanners = () => (
             border: 'none',
             cursor: 'default'
           }}>
-            SHOP NOW 
+            SHOP NOW
           </button>
         </div>
       </div>
@@ -609,7 +609,7 @@ const PromoBanners = () => (
             border: 'none',
             cursor: 'default'
           }}>
-            EXPLORE NOW 
+            EXPLORE NOW
           </button>
         </div>
       </div>
@@ -643,7 +643,7 @@ const PromoBanners = () => (
             border: 'none',
             cursor: 'default'
           }}>
-            SHOP GIFT SETS 
+            SHOP GIFT SETS
           </button>
         </div>
       </div>
@@ -678,7 +678,7 @@ const PromoBanners = () => (
             border: 'none',
             cursor: 'default'
           }}>
-            LEARN MORE 
+            LEARN MORE
           </button>
         </div>
       </div>
